@@ -1,0 +1,138 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-12T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Problem Statement",
+        "nodeCategory": "input",
+        "description": "User enters their use case description and usage assumptions",
+        "position": { "x": 100, "y": 300 }
+      },
+      {
+        "id": "manager",
+        "type": "agent",
+        "label": "Cost Estimation Coordinator",
+        "nodeCategory": "agent",
+        "description": "Coordinates the analysis workflow and aggregates outputs",
+        "position": { "x": 500, "y": 300 }
+      },
+      {
+        "id": "problem_analyzer",
+        "type": "agent",
+        "label": "Problem Analyzer Agent",
+        "nodeCategory": "agent",
+        "description": "Analyzes problem statements to extract requirements",
+        "position": { "x": 900, "y": 150 }
+      },
+      {
+        "id": "architecture_generator",
+        "type": "agent",
+        "label": "Architecture Generator Agent",
+        "nodeCategory": "agent",
+        "description": "Designs optimal agent architecture",
+        "position": { "x": 900, "y": 300 }
+      },
+      {
+        "id": "cost_calculator",
+        "type": "agent",
+        "label": "Cost Calculator Agent",
+        "nodeCategory": "agent",
+        "description": "Calculates detailed cost breakdown",
+        "position": { "x": 900, "y": 450 }
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "label": "Cost Estimate Output",
+        "nodeCategory": "end",
+        "description": "Comprehensive estimate with architecture and costs",
+        "position": { "x": 500, "y": 500 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "manager", "label": "Problem statement" },
+      { "source": "manager", "target": "problem_analyzer", "label": "Analyze requirements" },
+      { "source": "manager", "target": "architecture_generator", "label": "Design architecture" },
+      { "source": "manager", "target": "cost_calculator", "label": "Calculate costs" },
+      { "source": "manager", "target": "end", "label": "Aggregated estimate" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693c0c2e1a5f30753c13db06",
+      "node_id": "manager",
+      "name": "Cost Estimation Coordinator",
+      "description": "Coordinates the analysis workflow, routes problem statements through analysis pipeline, and aggregates architecture design with cost calculations into comprehensive estimate report",
+      "agent_role": "Workflow Coordinator",
+      "agent_goal": "Orchestrate the cost estimation workflow by analyzing user problem statements and generating comprehensive architecture designs with cost estimates",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "features": [],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 300 },
+      "created_at": "2025-12-12T00:00:00Z"
+    },
+    {
+      "agent_id": "693c0bf89188cfbc911c7041",
+      "node_id": "problem_analyzer",
+      "name": "Problem Analyzer Agent",
+      "description": "Analyzes problem statements to extract requirements including number of agents needed, knowledge base requirements, expected retrieval operations, integration needs, and estimated conversation volumes",
+      "agent_role": "Requirements Analyst",
+      "agent_goal": "Extract comprehensive requirements from user problem statements to inform agent architecture design and cost estimation",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "features": [],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 900, "y": 150 },
+      "created_at": "2025-12-12T00:00:00Z"
+    },
+    {
+      "agent_id": "693c0bf89188cfbc911c7042",
+      "node_id": "architecture_generator",
+      "name": "Architecture Generator Agent",
+      "description": "Designs optimal agent architecture (Single/Multiple Independent/Manager-Subagent) based on analyzed requirements, specifies agent types, tools, RAG needs, and memory requirements",
+      "agent_role": "Solutions Architect",
+      "agent_goal": "Design optimal agent architectures that balance functionality, cost-efficiency, and performance based on requirements analysis",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 1,
+      "features": [],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 900, "y": 300 },
+      "created_at": "2025-12-12T00:00:00Z"
+    },
+    {
+      "agent_id": "693c0bf91a5f30753c13daf1",
+      "node_id": "cost_calculator",
+      "name": "Cost Calculator Agent",
+      "description": "Applies Lyzr pricing model to architecture design, calculates creation costs, estimates monthly operational costs based on usage assumptions, and generates detailed cost breakdown",
+      "agent_role": "Cost Estimation Specialist",
+      "agent_goal": "Calculate accurate cost estimates for Lyzr platform usage based on architecture designs and usage assumptions",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "features": [],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 900, "y": 450 },
+      "created_at": "2025-12-12T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
